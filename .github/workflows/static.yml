@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScaleOne — Revenue, Engineered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #000000; --white: #ffffff;
+  --g1: #999; --g2: #555; --g3: #222; --g4: #111;
+  --fd: 'Syne', sans-serif; --fb: 'DM Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: var(--fb); font-weight: 300; overflow-x: hidden; cursor: none; }
+ 
+/* CURSOR */
+.cursor { position:fixed; width:9px; height:9px; background:var(--white); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+.cursor-ring { position:fixed; width:34px; height:34px; border:1px solid rgba(255,255,255,0.35); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all 0.16s ease; }
+ 
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:26px 64px; display:flex; align-items:center; justify-content:space-between; transition:background 0.4s ease; }
+nav.scrolled { background:rgba(0,0,0,0.94); backdrop-filter:blur(14px); }
+.nav-logo { font-family:var(--fd); font-weight:800; font-size:1.25rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--white); text-decoration:none; }
+.nav-links { display:flex; gap:44px; list-style:none; }
+.nav-links a { font-size:0.75rem; font-weight:400; letter-spacing:0.14em; text-transform:uppercase; color:var(--g1); text-decoration:none; transition:color 0.3s; }
+.nav-links a:hover { color:var(--white); }
+.nav-cta { font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--white); border:1px solid rgba(255,255,255,0.28); padding:11px 26px; text-decoration:none; transition:all 0.3s; }
+.nav-cta:hover { background:var(--white); color:var(--black); }
+ 
+/* BUTTONS */
+.btn-w { display:inline-block; font-size:0.78rem; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--black); background:var(--white); padding:16px 38px; text-decoration:none; border:1px solid var(--white); transition:all 0.3s; }
+.btn-w:hover { transform:scale(1.03); box-shadow:0 0 36px rgba(255,255,255,0.18); }
+.btn-g { display:inline-block; font-size:0.78rem; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--white); background:transparent; padding:16px 38px; text-decoration:none; border:1px solid rgba(255,255,255,0.28); transition:all 0.3s; }
+.btn-g:hover { border-color:var(--white); transform:scale(1.03); }
+.btn-row { display:flex; gap:14px; flex-wrap:wrap; }
+ 
+/* SECTION SHARED */
+section { position:relative; overflow:hidden; }
+.stag { display:inline-block; font-size:0.64rem; font-weight:400; letter-spacing:0.26em; text-transform:uppercase; color:var(--g2); margin-bottom:22px; }
+.stag::before { content:'◆ '; font-size:0.48rem; }
+ 
+/* REVEAL */
+.rv { opacity:0; transform:translateY(28px); transition:opacity 0.75s ease, transform 0.75s ease; }
+.rv.on { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s} .d5{transition-delay:0.5s}
+ 
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+#hero { width:100%; height:100vh; min-height:680px; display:flex; align-items:center; justify-content:center; }
+.hero-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=85&fit=crop') center/cover no-repeat; transform:scale(1.06); transition:transform 8s ease; }
+.hero-img.loaded { transform:scale(1); }
+.hero-ov { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.50) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.80) 100%); }
+.hero-gl { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.045) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse at center,black 25%,transparent 75%); }
+.hero-con { position:relative; z-index:2; text-align:center; max-width:980px; padding:0 40px; }
+.hero-ey { font-size:0.68rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--g1); margin-bottom:36px; opacity:0; animation:fadeUp 0.8s ease forwards 0.35s; }
+.hero-h1 { font-family:var(--fd); font-weight:800; font-size:clamp(2.8rem,5.8vw,5rem); line-height:1.04; letter-spacing:-0.025em; margin-bottom:28px; opacity:0; animation:fadeUp 0.9s ease forwards 0.6s; }
+.hero-h1 em { font-style:normal; color:var(--g1); }
+.hero-sub { font-size:clamp(0.95rem,1.4vw,1.08rem); font-weight:300; color:rgba(255,255,255,0.75); max-width:560px; margin:0 auto 52px; line-height:1.72; opacity:0; animation:fadeUp 0.9s ease forwards 0.85s; }
+.hero-btns { opacity:0; animation:fadeUp 0.9s ease forwards 1.1s; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.hero-scr { position:absolute; bottom:44px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; opacity:0; animation:fadeIn 1s ease forwards 1.6s; }
+.hero-scr span { font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--g2); }
+.scr-bar { width:1px; height:44px; background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent); animation:scrPulse 2.2s ease-in-out infinite; }
+ 
+/* ════════════════════════════════
+   STATS
+════════════════════════════════ */
+#stats { padding:48px 64px; background:var(--g4); border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); }
+.stats-wrap { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.07); }
+.stat { background:var(--g4); padding:32px 36px; }
+.stat-n { font-family:var(--fd); font-weight:800; font-size:2.2rem; letter-spacing:-0.04em; line-height:1; margin-bottom:8px; }
+.stat-l { font-size:0.78rem; color:var(--g1); letter-spacing:0.06em; }
+ 
+/* ════════════════════════════════
+   PROBLEM
+════════════════════════════════ */
+#problem { padding:140px 64px; background:var(--black); }
+.prob-wrap { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; }
+.prob-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:1.1; letter-spacing:-0.02em; margin-bottom:24px; }
+.prob-lead { font-size:1rem; color:rgba(255,255,255,0.78); line-height:1.75; margin-bottom:40px; max-width:440px; }
+.prob-pts { display:flex; flex-direction:column; gap:0; }
+.prob-pt { display:flex; gap:18px; align-items:flex-start; padding:22px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+.prob-pt:last-child { border-bottom:none; }
+.pp-n { font-family:var(--fd); font-size:0.6rem; font-weight:700; letter-spacing:0.18em; color:var(--g2); padding-top:3px; min-width:22px; }
+.pp-t { font-size:0.9rem; color:var(--g1); line-height:1.7; }
+.pp-t strong { color:var(--white); font-weight:500; display:block; margin-bottom:4px; }
+.prob-vis { position:relative; height:520px; overflow:hidden; }
+.pv-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000&q=80&fit=crop') center/cover no-repeat; }
+.pv-ov { position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.48) 0%,rgba(0,0,0,0.34) 100%); }
+.pv-cap { position:absolute; bottom:32px; left:32px; right:32px; z-index:2; border-left:2px solid rgba(255,255,255,0.3); padding-left:18px; }
+.pv-cap strong { display:block; font-family:var(--fd); font-weight:700; font-size:1.05rem; margin-bottom:6px; }
+.pv-cap span { font-size:0.8rem; color:var(--g1); }
+ 
+/* ════════════════════════════════
+   PERSPECTIVE
+════════════════════════════════ */
+#perspective { padding:160px 64px; text-align:center; }
+.persp-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=80&fit=crop') center 30%/cover no-repeat; }
+.persp-ov { position:absolute; inset:0; background:rgba(0,0,0,0.60); }
+.persp-in { position:relative; z-index:2; max-width:820px; margin:0 auto; }
+.persp-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(2.2rem,4.2vw,3.8rem); line-height:1.08; letter-spacing:-0.025em; margin-bottom:32px; }
+.persp-h2 em { font-style:normal; color:var(--g1); }
+.persp-div { width:36px; height:1px; background:rgba(255,255,255,0.22); margin:32px auto; }
+.persp-body { font-size:1rem; color:rgba(255,255,255,0.75); line-height:1.8; max-width:580px; margin:0 auto; }
+.persp-tags { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:40px; }
+.ptag { font-size:0.67rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--g1); border:1px solid rgba(255,255,255,0.13); padding:9px 20px; }
+ 
+/* ════════════════════════════════
+   SOLUTION
+════════════════════════════════ */
+#solution { padding:140px 64px; background:var(--black); }
+.sol-wrap { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; }
+.sol-vis { position:relative; height:540px; overflow:hidden; }
+.sv-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=80&fit=crop') center/cover no-repeat; }
+.sv-ov { position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.46) 0%,rgba(0,0,0,0.32) 100%); }
+.sv-grid { position:absolute; inset:0; z-index:1; background-image:linear-gradient(rgba(255,255,255,0.065) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.065) 1px,transparent 1px); background-size:48px 48px; }
+.sv-lbl { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.sv-lbl strong { font-family:var(--fd); font-weight:800; font-size:3.8rem; letter-spacing:-0.04em; color:rgba(255,255,255,0.18); line-height:1; }
+.sv-lbl span { display:block; font-size:0.75rem; letter-spacing:0.22em; color:rgba(255,255,255,0.55); margin-top:14px; text-transform:uppercase; }
+.sol-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:1.1; letter-spacing:-0.02em; margin-bottom:20px; }
+.sol-lead { font-size:0.97rem; color:rgba(255,255,255,0.75); line-height:1.78; margin-bottom:44px; }
+.sol-pil { display:flex; flex-direction:column; }
+.spil { display:flex; gap:22px; align-items:flex-start; padding:22px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+.spil:first-child { border-top:1px solid rgba(255,255,255,0.07); }
+.spi-ic { width:42px; height:42px; min-width:42px; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:1rem; transition:border-color 0.3s; }
+.spil:hover .spi-ic { border-color:rgba(255,255,255,0.4); }
+.spi-t { font-family:var(--fd); font-weight:700; font-size:0.88rem; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:6px; }
+.spi-d { font-size:0.83rem; color:var(--g1); line-height:1.65; }
+ 
+/* ════════════════════════════════
+   SERVICES
+════════════════════════════════ */
+#services { padding:140px 64px; position:relative; background:var(--g4); }
+#services::before { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&q=80&fit=crop') center 60%/cover no-repeat; opacity:0.13; }
+.svc-in { position:relative; z-index:2; max-width:1200px; margin:0 auto; }
+.svc-hd { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-bottom:72px; align-items:end; }
+.svc-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:1.1; letter-spacing:-0.02em; }
+.svc-note { font-size:0.9rem; color:var(--g1); line-height:1.78; border-left:2px solid rgba(255,255,255,0.12); padding-left:20px; }
+.svc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.08); }
+.sc { background:rgba(17,17,17,0.97); padding:44px 32px; position:relative; overflow:hidden; transition:transform 0.35s ease; cursor:default; }
+.sc::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.025); opacity:0; transition:opacity 0.35s; }
+.sc:hover { transform:translateY(-5px); }
+.sc:hover::after { opacity:1; }
+.sc:hover .sc-ic { border-color:rgba(255,255,255,0.4); }
+.sc-n { font-family:var(--fd); font-size:0.6rem; font-weight:700; letter-spacing:0.22em; color:var(--g2); margin-bottom:28px; display:block; }
+.sc-ic { width:46px; height:46px; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:1.15rem; margin-bottom:26px; transition:border-color 0.35s; }
+.sc-t { font-family:var(--fd); font-weight:700; font-size:0.97rem; margin-bottom:14px; line-height:1.3; }
+.sc-d { font-size:0.82rem; color:var(--g1); line-height:1.68; }
+ 
+/* ════════════════════════════════
+   FLOW
+════════════════════════════════ */
+#flow { padding:140px 64px; background:var(--black); position:relative; }
+#flow::before { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1800&q=80&fit=crop') center/cover no-repeat; opacity:0.10; }
+.flow-in { position:relative; z-index:2; max-width:1200px; margin:0 auto; }
+.flow-hd { text-align:center; margin-bottom:90px; }
+.flow-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:1.1; letter-spacing:-0.02em; margin-bottom:14px; }
+.flow-lead { font-size:0.93rem; color:var(--g1); line-height:1.7; max-width:500px; margin:0 auto; }
+.flow-trk { display:grid; grid-template-columns:repeat(5,1fr); position:relative; }
+.flow-line { position:absolute; top:36px; left:9%; right:9%; height:1px; background:linear-gradient(to right,transparent,rgba(255,255,255,0.15),rgba(255,255,255,0.15),rgba(255,255,255,0.15),transparent); }
+.fstep { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 14px; position:relative; }
+.fs-dot { width:72px; height:72px; border-radius:50%; border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; margin-bottom:28px; position:relative; z-index:2; background:var(--black); font-size:1.3rem; transition:all 0.4s ease; }
+.fstep:hover .fs-dot { border-color:rgba(255,255,255,0.55); background:rgba(255,255,255,0.06); transform:scale(1.08); }
+.fs-lbl { font-family:var(--fd); font-weight:700; font-size:0.82rem; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:10px; }
+.fs-desc { font-size:0.78rem; color:var(--g1); line-height:1.65; }
+.fs-arr { position:absolute; top:36px; right:-10px; z-index:3; font-size:0.7rem; color:var(--g2); transform:translateY(-50%); }
+ 
+/* ════════════════════════════════
+   AUTHORITY
+════════════════════════════════ */
+#authority { padding:140px 64px; }
+.auth-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=1800&q=80&fit=crop') center 40%/cover no-repeat; }
+.auth-ov { position:absolute; inset:0; background:rgba(0,0,0,0.64); }
+.auth-in { position:relative; z-index:2; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start; }
+.auth-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(1.9rem,3.2vw,2.8rem); line-height:1.1; letter-spacing:-0.02em; margin-bottom:20px; }
+.auth-body { font-size:0.95rem; color:rgba(255,255,255,0.75); line-height:1.78; margin-bottom:36px; }
+.auth-badge { display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,0.15); padding:12px 22px; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--g1); margin-bottom:48px; }
+.auth-badge::before { content:'◆'; font-size:0.46rem; color:var(--white); }
+.who-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,0.08); }
+.wcard { background:rgba(0,0,0,0.72); padding:30px 26px; transition:background 0.3s; }
+.wcard:hover { background:rgba(255,255,255,0.06); }
+.wc-n { font-family:var(--fd); font-size:0.6rem; letter-spacing:0.2em; color:var(--g2); margin-bottom:10px; display:block; }
+.wc-t { font-family:var(--fd); font-weight:700; font-size:0.92rem; margin-bottom:8px; }
+.wc-d { font-size:0.8rem; color:var(--g1); line-height:1.65; }
+ 
+/* ════════════════════════════════
+   CTA
+════════════════════════════════ */
+#cta { padding:200px 64px; text-align:center; }
+.cta-img { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1800&q=80&fit=crop') center/cover no-repeat; }
+.cta-ov { position:absolute; inset:0; background:rgba(0,0,0,0.64); }
+.cta-gl { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse at center,black 25%,transparent 70%); }
+.cta-in { position:relative; z-index:2; max-width:780px; margin:0 auto; }
+.cta-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(2.6rem,4.8vw,4.2rem); line-height:1.06; letter-spacing:-0.03em; margin-bottom:22px; }
+.cta-sub { font-size:1rem; color:rgba(255,255,255,0.72); line-height:1.72; margin-bottom:52px; max-width:480px; margin-left:auto; margin-right:auto; }
+ 
+/* ════════════════════════════════
+   CONTACT
+════════════════════════════════ */
+#contact { padding:120px 64px; position:relative; background:var(--g4); border-top:1px solid rgba(255,255,255,0.06); }
+#contact::before { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1800&q=80&fit=crop') center 30%/cover no-repeat; opacity:0.11; }
+.con-in { position:relative; z-index:2; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start; }
+.con-h2 { font-family:var(--fd); font-weight:800; font-size:clamp(1.7rem,2.8vw,2.4rem); line-height:1.1; letter-spacing:-0.02em; margin-bottom:16px; }
+.con-body { font-size:0.92rem; color:var(--g1); line-height:1.78; margin-bottom:36px; }
+.con-wa { display:inline-flex; align-items:center; gap:12px; font-size:0.78rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--black); background:var(--white); padding:17px 34px; text-decoration:none; border:1px solid var(--white); transition:all 0.3s; }
+.con-wa:hover { background:transparent; color:var(--white); transform:scale(1.03); }
+.con-form { display:flex; flex-direction:column; gap:14px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ff { display:flex; flex-direction:column; gap:7px; }
+.ff label { font-size:0.64rem; letter-spacing:0.17em; text-transform:uppercase; color:var(--g2); }
+.ff input, .ff textarea { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.1); color:var(--white); font-family:var(--fb); font-size:0.88rem; font-weight:300; padding:13px 15px; outline:none; transition:border-color 0.3s; resize:none; }
+.ff input:focus, .ff textarea:focus { border-color:rgba(255,255,255,0.36); }
+.ff input::placeholder, .ff textarea::placeholder { color:var(--g2); }
+.form-btn { font-family:var(--fb); font-size:0.78rem; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--black); background:var(--white); padding:15px 36px; border:1px solid var(--white); cursor:pointer; transition:all 0.3s; align-self:flex-start; margin-top:6px; }
+.form-btn:hover { background:transparent; color:var(--white); }
+ 
+/* FOOTER */
+footer { padding:56px 64px; background:var(--black); border-top:1px solid rgba(255,255,255,0.07); display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; gap:32px; }
+.ft-logo { font-family:var(--fd); font-weight:800; font-size:1.1rem; letter-spacing:0.1em; text-transform:uppercase; }
+.ft-tag { font-size:0.78rem; color:var(--g2); letter-spacing:0.07em; text-align:center; }
+.ft-info { text-align:right; font-size:0.78rem; color:var(--g2); line-height:1.9; }
+ 
+/* KEYFRAMES */
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes scrPulse { 0%,100%{opacity:0.25;transform:scaleY(0.75);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+ 
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:22px 28px} .nav-links{display:none}
+  #stats{padding:40px 28px} .stats-wrap{grid-template-columns:1fr 1fr}
+  #problem,#solution,#authority,#contact{padding:90px 28px}
+  .prob-wrap,.sol-wrap,.auth-in,.con-in{grid-template-columns:1fr;gap:52px}
+  #perspective,#services,#flow,#cta{padding:90px 28px}
+  .svc-grid{grid-template-columns:1fr 1fr} .svc-hd{grid-template-columns:1fr;gap:20px}
+  .flow-trk{grid-template-columns:1fr;gap:52px} .flow-line,.fs-arr{display:none}
+  .who-grid{grid-template-columns:1fr} .form-row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;text-align:center;gap:14px} .ft-info{text-align:center}
+}
+</style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">ScaleOne</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#flow">System</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20build%20a%20customer%20acquisition%20system" target="_blank" class="nav-cta">Build Your System</a>
+</nav>
+ 
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-img" id="heroBg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-gl"></div>
+  <div class="hero-con">
+    <p class="hero-ey">Precision &nbsp;·&nbsp; Conversion &nbsp;·&nbsp; Scale</p>
+    <h1 class="hero-h1">Your Brand Doesn't Need<br>Marketing. It Needs<br><em>a System.</em></h1>
+    <p class="hero-sub">ScaleOne builds high-performance acquisition and conversion systems that turn attention into measurable, predictable revenue.</p>
+    <div class="hero-btns btn-row">
+      <a href="#contact" class="btn-w">Build Your System</a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20build%20a%20customer%20acquisition%20system" target="_blank" class="btn-g">Start on WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scr">
+    <span>Scroll</span>
+    <div class="scr-bar"></div>
+  </div>
+</section>
+ 
+<!-- ══ STATS ══ -->
+<section id="stats">
+  <div class="stats-wrap">
+    <div class="stat rv"><div class="stat-n">3×</div><div class="stat-l">Average conversion lift</div></div>
+    <div class="stat rv d1"><div class="stat-n">48h</div><div class="stat-l">System audit to blueprint</div></div>
+    <div class="stat rv d2"><div class="stat-n">100%</div><div class="stat-l">Revenue-focused build process</div></div>
+    <div class="stat rv d3"><div class="stat-n">End-to-End</div><div class="stat-l">From traffic to transaction</div></div>
+  </div>
+</section>
+ 
+<!-- ══ PROBLEM ══ -->
+<section id="problem">
+  <div class="prob-wrap">
+    <div>
+      <span class="stag rv">The Problem</span>
+      <h2 class="prob-h2 rv d1">Most businesses get traffic.<br>Almost none convert it.</h2>
+      <p class="prob-lead rv d2">Traffic alone doesn't build a business. Without the right infrastructure behind it, every click is a missed opportunity — and every campaign is money burned with nothing to show for it.</p>
+      <div class="prob-pts">
+        <div class="prob-pt rv d2">
+          <span class="pp-n">01</span>
+          <div class="pp-t"><strong>No conversion infrastructure.</strong>Businesses run ads to websites that aren't built to convert. The funnel is broken before it even begins — traffic arrives and leaves with no action taken.</div>
+        </div>
+        <div class="prob-pt rv d3">
+          <span class="pp-n">02</span>
+          <div class="pp-t"><strong>Random, disconnected tactics.</strong>One campaign here, a post there. No system tying it together. No predictable pipeline. Just hope — and shrinking budgets.</div>
+        </div>
+        <div class="prob-pt rv d4">
+          <span class="pp-n">03</span>
+          <div class="pp-t"><strong>Scaling confusion, not revenue.</strong>More spend, more effort — but no structure behind it. The business grows in complexity, not in customers or revenue.</div>
+        </div>
+      </div>
+    </div>
+    <div class="prob-vis rv d1">
+      <div class="pv-img"></div>
+      <div class="pv-ov"></div>
+      <div class="pv-cap">
+        <strong>Structure is the missing piece.</strong>
+        <span>Most brands have traffic. Very few have a system built to do anything with it.</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ PERSPECTIVE ══ -->
+<section id="perspective">
+  <div class="persp-img"></div>
+  <div class="persp-ov"></div>
+  <div class="persp-in">
+    <span class="stag rv">Perspective</span>
+    <h2 class="persp-h2 rv d1">Marketing is noise.<br><em>Systems create control.</em></h2>
+    <div class="persp-div rv d2"></div>
+    <p class="persp-body rv d2">Every business already has some form of attention — ads, referrals, word of mouth, social presence. The gap is never traffic. The gap is what happens <em style="font-style:italic;color:rgba(255,255,255,0.92)">after</em> the click. Conversion is engineered, not guessed. Revenue is a structural outcome, not a marketing result. Businesses that truly scale don't run better campaigns — they build better systems, and they run those systems consistently.</p>
+    <div class="persp-tags rv d3">
+      <span class="ptag">Conversion Infrastructure</span>
+      <span class="ptag">Revenue Systems</span>
+      <span class="ptag">Scalable Growth</span>
+      <span class="ptag">Engineered Outcomes</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ SOLUTION ══ -->
+<section id="solution">
+  <div class="sol-wrap">
+    <div class="sol-vis rv">
+      <div class="sv-img"></div>
+      <div class="sv-ov"></div>
+      <div class="sv-grid"></div>
+      <div class="sv-lbl"><strong>SYSTEM<br>DESIGN</strong><span>Client Acquisition Infrastructure</span></div>
+    </div>
+    <div>
+      <span class="stag rv">The ScaleOne Approach</span>
+      <h2 class="sol-h2 rv d1">Revenue,<br>Engineered.</h2>
+      <p class="sol-lead rv d2">We don't run campaigns. We build infrastructure. Every component is designed to move attention toward a decision — and decisions toward revenue. This is what a Client Acquisition System looks like in practice.</p>
+      <div class="sol-pil">
+        <div class="spil rv d2"><div class="spi-ic">◻</div><div><div class="spi-t">Website Infrastructure</div><div class="spi-d">Conversion-focused websites built with clear structure, strong hierarchy, and persuasive architecture — not just visually appealing design.</div></div></div>
+        <div class="spil rv d3"><div class="spi-ic">◈</div><div><div class="spi-t">Funnel Systems</div><div class="spi-d">End-to-end acquisition flows that guide leads from first impression to final action — every step structured and deliberate.</div></div></div>
+        <div class="spil rv d4"><div class="spi-ic">⊞</div><div><div class="spi-t">Offer Structuring</div><div class="spi-d">Clarity in what you sell, how it's framed, and why it converts. Ambiguous offers kill revenue before the funnel even starts.</div></div></div>
+        <div class="spil rv d5"><div class="spi-ic">⬡</div><div><div class="spi-t">Paid Acquisition</div><div class="spi-d">Marketing deployed as a system component — not a standalone tactic. Every rupee tracked to outcome, not impressions.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="svc-in">
+    <div class="svc-hd">
+      <div>
+        <span class="stag rv">What We Build</span>
+        <h2 class="svc-h2 rv d1">Four components.<br>One system.</h2>
+      </div>
+      <p class="svc-note rv d2">Every engagement is structured as a complete Client Acquisition System — not isolated services. Each component connects to the next. The system produces the outcome. You don't buy pieces; you deploy infrastructure.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="sc rv">
+        <span class="sc-n">01</span>
+        <div class="sc-ic">◻</div>
+        <div class="sc-t">Website Development</div>
+        <p class="sc-d">Conversion-focused websites built with clear structure, persuasive hierarchy, and measurable outcomes. Not decoration — infrastructure. Every page has one job: move the visitor forward.</p>
+      </div>
+      <div class="sc rv d1">
+        <span class="sc-n">02</span>
+        <div class="sc-ic">◈</div>
+        <div class="sc-t">Marketing & Advertising</div>
+        <p class="sc-d">Paid traffic deployed as part of the acquisition system — targeted, structured, and built to feed the funnel. We run ads that connect to a system, not just generate reach and impressions.</p>
+      </div>
+      <div class="sc rv d2">
+        <span class="sc-n">03</span>
+        <div class="sc-ic">⊞</div>
+        <div class="sc-t">Conversion Optimisation</div>
+        <p class="sc-d">Every touchpoint analyzed and refined. Copy, layout, and flow aligned to drive one outcome: the decision. Higher conversion from the same traffic, without increasing spend.</p>
+      </div>
+      <div class="sc rv d3">
+        <span class="sc-n">04</span>
+        <div class="sc-ic">⬡</div>
+        <div class="sc-t">Funnel Systems</div>
+        <p class="sc-d">Full acquisition flows — from first impression to final action. Built for predictable, repeatable revenue. This is where scattered attention becomes consistent, qualified customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ SYSTEM FLOW ══ -->
+<section id="flow">
+  <div class="flow-in">
+    <div class="flow-hd">
+      <span class="stag rv">The System</span>
+      <h2 class="flow-h2 rv d1">How attention becomes revenue.</h2>
+      <p class="flow-lead rv d2">Five connected stages — each one engineered to move the prospect toward the next. This is the structure that makes revenue predictable, not accidental.</p>
+    </div>
+    <div class="flow-trk">
+      <div class="flow-line"></div>
+      <div class="fstep rv">
+        <div class="fs-dot">◉</div>
+        <div class="fs-lbl">Attention</div>
+        <p class="fs-desc">Traffic arrives through paid or organic channels — structured and targeted toward the right audience segment.</p>
+        <span class="fs-arr">›</span>
+      </div>
+      <div class="fstep rv d1">
+        <div class="fs-dot">◎</div>
+        <div class="fs-lbl">Consideration</div>
+        <p class="fs-desc">Websites and landing pages qualify visitors, establish authority, and build enough trust to move to the next stage.</p>
+        <span class="fs-arr">›</span>
+      </div>
+      <div class="fstep rv d2">
+        <div class="fs-dot">⊕</div>
+        <div class="fs-lbl">Decision</div>
+        <p class="fs-desc">Structured offers, clear copy, and persuasive architecture close the gap between interest and intent to act.</p>
+        <span class="fs-arr">›</span>
+      </div>
+      <div class="fstep rv d3">
+        <div class="fs-dot">◈</div>
+        <div class="fs-lbl">Action</div>
+        <p class="fs-desc">The lead converts — contact, purchase, booking. All friction removed. The system delivers the intended outcome.</p>
+        <span class="fs-arr">›</span>
+      </div>
+      <div class="fstep rv d4">
+        <div class="fs-dot">◆</div>
+        <div class="fs-lbl">Revenue</div>
+        <p class="fs-desc">Predictable. Measurable. Repeatable. This is what a system produces — not campaigns, not luck. Outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ AUTHORITY ══ -->
+<section id="authority">
+  <div class="auth-img"></div>
+  <div class="auth-ov"></div>
+  <div class="auth-in">
+    <div>
+      <span class="stag rv">Who This Is For</span>
+      <h2 class="auth-h2 rv d1">Built for operators<br>who want control.</h2>
+      <p class="auth-body rv d2">ScaleOne is not a freelancer. Not a traditional agency. We operate as a strategic revenue partner — a system layer for business owners and founders who understand that clarity, structure, and conversion infrastructure create customers. Not noise.</p>
+      <div class="auth-badge rv d3">Strategic Partner · Not a Service Provider</div>
+    </div>
+    <div>
+      <div class="who-grid">
+        <div class="wcard rv">
+          <span class="wc-n">01</span>
+          <div class="wc-t">Clinics & Doctors</div>
+          <p class="wc-d">High-value services that need structured patient acquisition — not random social posts or ad boosts with no follow-through system.</p>
+        </div>
+        <div class="wcard rv d1">
+          <span class="wc-n">02</span>
+          <div class="wc-t">Local Brands & Shops</div>
+          <p class="wc-d">Businesses with strong products and real demand, but no digital system in place to consistently turn attention into paying customers.</p>
+        </div>
+        <div class="wcard rv d2">
+          <span class="wc-n">03</span>
+          <div class="wc-t">Businesses Without Websites</div>
+          <p class="wc-d">Starting from zero. We build the full foundation — website, funnel, offer structure, and acquisition flow — from scratch, correctly.</p>
+        </div>
+        <div class="wcard rv d3">
+          <span class="wc-n">04</span>
+          <div class="wc-t">Growing Brands</div>
+          <p class="wc-d">Already generating traffic and some revenue — ready for infrastructure that converts consistently and makes growth predictable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ FINAL CTA ══ -->
+<section id="cta">
+  <div class="cta-img"></div>
+  <div class="cta-ov"></div>
+  <div class="cta-gl"></div>
+  <div class="cta-in">
+    <span class="stag rv">Ready to Build</span>
+    <h2 class="cta-h2 rv d1">Build Something<br>That Actually Scales.</h2>
+    <p class="cta-sub rv d2">Stop running tactics. Start operating a system. One conversation is enough to understand what's missing in your business — and what it takes to fix it permanently.</p>
+    <div class="btn-row rv d3" style="justify-content:center;">
+      <a href="#contact" class="btn-w">Start Your System</a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20build%20a%20customer%20acquisition%20system" target="_blank" class="btn-g">Start on WhatsApp</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="con-in">
+    <div>
+      <span class="stag rv">Contact</span>
+      <h2 class="con-h2 rv d1">One conversation.<br>No obligation.</h2>
+      <p class="con-body rv d2">We don't pitch. We assess. Tell us about your business and where revenue is breaking down — we'll tell you exactly what's missing and what a system would look like for you.</p>
+      <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20build%20a%20customer%20acquisition%20system" target="_blank" class="con-wa rv d3">
+        <span style="font-size:1.05rem">💬</span>
+        Start on WhatsApp
+      </a>
+    </div>
+    <div class="con-form rv d1">
+      <div class="form-row">
+        <div class="ff"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="ff"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      </div>
+      <div class="ff"><label>Business / Industry</label><input type="text" placeholder="What does your business do?"></div>
+      <div class="ff"><label>Message</label><textarea rows="5" placeholder="Describe your current situation — traffic, conversions, what's not working, what you want to build."></textarea></div>
+      <button class="form-btn">Send Message</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">ScaleOne</div>
+  <div class="ft-tag">Built for brands that want control.</div>
+  <div class="ft-info">hello@scaleone.in<br>© 2025 ScaleOne. All rights reserved.</div>
+</footer>
+ 
+<script>
+  // CURSOR
+  const dot = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+  (function loop(){ rx+=(mx-rx)*0.13; ry+=(my-ry)*0.13; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ ring.style.transform='translate(-50%,-50%) scale(1.65)'; ring.style.borderColor='rgba(255,255,255,0.65)'; });
+    el.addEventListener('mouseleave',()=>{ ring.style.transform='translate(-50%,-50%) scale(1)'; ring.style.borderColor='rgba(255,255,255,0.35)'; });
+  });
+ 
+  // NAV SCROLL
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled',window.scrollY>50); });
+ 
+  // REVEAL
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+  },{threshold:0.1});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+ 
+  // HERO PARALLAX
+  const hb = document.getElementById('heroBg');
+  window.addEventListener('scroll',()=>{ if(hb) hb.style.transform=`scale(1.06) translateY(${window.scrollY*0.1}px)`; });
+</script>
+</body>
+</html>
